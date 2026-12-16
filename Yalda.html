@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>یلدات مبارک همکار عزیز! | سپید سیستم شریف</title>
+  
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #160408;
+      --bg-gradient: radial-gradient(circle at 50% 18%, #4A0C18 0%, #24060D 55%, #140306 100%);
+      --card-cream: #FDF8F2;
+      --text-brown: #2C1810;
+      --ruby: #D92332;
+      --ruby-dark: #9E1420;
+      --gold: #E5B84B;
+      --gold-light: #F7DC88;
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(229, 184, 75, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: var(--bg-gradient);
+      color: #FFF8F0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .persian-bg-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.065;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E5B84B' stroke-width='1'%3E%3Cpath d='M60 10 L72 48 L110 60 L72 72 L60 110 L48 72 L10 60 L48 48 Z'/%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Ccircle cx='60' cy='60' r='38' stroke-dasharray='3 3'/%3E%3Cpath d='M60 0 C68 20 100 20 120 60 C100 100 68 100 60 120 C52 100 20 100 0 60 C20 20 52 20 60 0 Z' stroke-opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+
+    .persian-mandala-glow {
+      position: fixed;
+      top: -90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 440px;
+      height: 440px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.09;
+      animation: slowSpin 90s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0.25;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 0.35; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0 20px 32px;
+    }
+
+    header {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(229, 184, 75, 0.16);
+      margin-bottom: 18px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    /* کادر اصلاح‌شده لوگو: نمایش کامل بدون هیچ‌گونه برش در لبه‌ها */
+    .brand-logo-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: rgba(255, 248, 240, 0.72);
+      display: block;
+    }
+
+    .music-btn {
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      color: var(--gold-light);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .music-btn.playing {
+      background: rgba(229, 184, 75, 0.22);
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(229, 184, 75, 0.2);
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: height 0.2s;
+    }
+
+    .music-btn.playing .eq-bars span:nth-child(1) { animation: eq 0.55s infinite alternate; }
+    .music-btn.playing .eq-bars span:nth-child(2) { animation: eq 0.4s infinite alternate 0.2s; }
+    .music-btn.playing .eq-bars span:nth-child(3) { animation: eq 0.65s infinite alternate 0.1s; }
+
+    @keyframes eq {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    .view-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 0.55s ease forwards;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      background: rgba(229, 184, 75, 0.12);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 15px;
+      border-radius: 999px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      background: linear-gradient(to left, #FFF8F0, var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      line-height: 1.85;
+      color: rgba(255, 248, 240, 0.88);
+      margin-bottom: 20px;
+      max-width: 370px;
+    }
+
+    .name-input-wrapper {
+      width: 100%;
+      margin-bottom: 18px;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--glass-border);
+      color: #FFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      text-align: center;
+      outline: none;
+      transition: all 0.25s;
+    }
+
+    .name-input::placeholder {
+      color: rgba(255, 248, 240, 0.52);
+    }
+
+    .name-input:focus {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.11);
+      box-shadow: 0 0 0 3px rgba(229, 184, 75, 0.15);
+    }
+
+    .pomegranate-stage {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 22px;
+      cursor: pointer;
+    }
+
+    .pomegranate-ring {
+      position: absolute;
+      width: 204px;
+      height: 204px;
+      border-radius: 50%;
+      border: 1px dashed rgba(229, 184, 75, 0.35);
+      animation: slowSpin 30s linear infinite;
+      pointer-events: none;
+    }
+
+    .pomegranate-glow {
+      position: absolute;
+      width: 175px;
+      height: 175px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 35, 50, 0.65) 0%, rgba(229, 184, 75, 0.22) 55%, transparent 75%);
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.94); opacity: 0.72; }
+      50% { transform: scale(1.14); opacity: 1; }
+    }
+
+    .pomegranate-svg {
+      width: 182px;
+      height: 182px;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.6));
+      animation: gentleFloat 3.2s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+
+    .pomegranate-stage:active .pomegranate-svg {
+      transform: scale(0.92);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    .pomegranate-stage.cracking .pomegranate-svg {
+      animation: burstPomegranate 0.75s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+    }
+
+    @keyframes burstPomegranate {
+      0% { transform: scale(1) rotate(0deg); }
+      18% { transform: scale(1.08) rotate(-9deg); }
+      36% { transform: scale(1.14) rotate(9deg); }
+      54% { transform: scale(1.22) rotate(-6deg); }
+      72% { transform: scale(1.32) rotate(4deg); filter: brightness(1.3); opacity: 1; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    .seed-burst {
+      position: absolute;
+      background: radial-gradient(circle at 32% 28%, #FF8A95 0%, #E01E37 55%, #800918 100%);
+      border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 15px 24px;
+      border: 1px solid rgba(247, 220, 136, 0.35);
+      border-radius: 16px;
+      background: linear-gradient(135deg, #E62E3D 0%, #9E111E 100%);
+      color: #FFF;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(217, 35, 50, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    .fal-card {
+      width: 100%;
+      background: var(--card-cream);
+      color: var(--text-brown);
+      border-radius: 22px;
+      padding: 22px 18px;
+      position: relative;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      border: 2px solid var(--gold);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .fal-card-inner-border {
+      border: 1px dashed rgba(158, 20, 32, 0.35);
+      border-radius: 16px;
+      padding: 18px 14px;
+    }
+
+    .fal-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .fal-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ruby-dark);
+      background: rgba(217, 35, 50, 0.1);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .fal-owner {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-brown);
+    }
+
+    .poem-box {
+      margin: 14px 0;
+      padding: 8px 4px;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 2.1;
+      color: #1F110B;
+    }
+
+    .poem-verse {
+      margin-bottom: 6px;
+    }
+
+    .divider-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0;
+      color: var(--ruby);
+      font-size: 14px;
+    }
+
+    .divider-ornament::before,
+    .divider-ornament::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(to left, transparent, rgba(158, 20, 32, 0.35), transparent);
+    }
+
+    .interpretation-box {
+      background: rgba(229, 184, 75, 0.16);
+      border-right: 3.5px solid var(--ruby);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: right;
+    }
+
+    .interpretation-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ruby-dark);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .interpretation-text {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #3A2218;
+    }
+
+    .fal-card-footer {
+      margin-top: 14px;
+      font-size: 11px;
+      color: rgba(44, 24, 16, 0.55);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(44, 24, 16, 0.08);
+    }
+
+    .download-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      transition: all 0.2s;
+    }
+
+    .download-btn:hover {
+      background: rgba(229, 184, 75, 0.18);
+    }
+
+    .reward-section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .reward-card {
+      width: 100%;
+      background: linear-gradient(135deg, #5C0F1D 0%, #2B060D 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .reward-card::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      left: -40px;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, rgba(229, 184, 75, 0.25), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .reward-icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: bounceIn 0.8s ease;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.15); }
+      70% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .reward-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .reward-desc {
+      font-size: 13px;
+      line-height: 1.75;
+      color: rgba(255, 248, 240, 0.9);
+      margin-bottom: 14px;
+    }
+
+    .code-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .code-value {
+      font-family: monospace, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #FFF;
+    }
+
+    .copy-btn {
+      background: var(--gold);
+      color: #1A0509;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reward-note {
+      font-size: 11.5px;
+      color: rgba(255, 248, 240, 0.65);
+    }
+
+    .already-claimed-badge {
+      display: inline-block;
+      background: rgba(229, 184, 75, 0.15);
+      color: var(--gold-light);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .coworker-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: transparent;
+      border: 1px solid rgba(255, 248, 240, 0.25);
+      color: #FFF8F0;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      transition: all 0.2s;
+    }
+
+    .coworker-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 248, 240, 0.5);
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 248, 240, 0.55);
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      width: 100%;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--gold);
+      color: #1A0509;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      z-index: 99;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="persian-bg-pattern"></div>
+  <svg class="persian-mandala-glow" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="92" stroke="#E5B84B" stroke-width="0.8" stroke-dasharray="4 4"/>
+    <circle cx="100" cy="100" r="74" stroke="#E5B84B" stroke-width="0.6"/>
+    <path d="M100 8 L116 68 L176 52 L132 100 L176 148 L116 132 L100 192 L84 132 L24 148 L68 100 L24 52 L84 68 Z" stroke="#E5B84B" stroke-width="0.8"/>
+    <path d="M100 24 C120 60 140 80 176 100 C140 120 120 140 100 176 C80 140 60 120 24 100 C60 80 80 60 100 24 Z" stroke="#E5B84B" stroke-width="0.8"/>
+  </svg>
+
+  <div class="bg-particles" id="particlesContainer"></div>
+
+  <div class="app-container">
+    <header>
+      <div class="brand-box">
+        <div class="brand-logo-wrap">
+          <!-- فایل لوگوی کنار HTML (اگر پسوند jpg است به logo.jpg تغییر دهید) -->
+          <img src="logo.png" alt="لوگوی سپید سیستم شریف" />
+        </div>
+        <div>
+          <span class="brand-title">سپید سیستم شریف</span>
+          <span class="brand-sub">جشن شب یلدای ۱۴۰۵</span>
+        </div>
+      </div>
+
+      <button class="music-btn" id="musicToggle" onclick="toggleMusic()">
+        <div class="eq-bars">
+          <span></span><span></span><span></span>
+        </div>
+        <span id="musicLabel">نوای یلدا</span>
+      </button>
+    </header>
+
+    <main id="introView" class="view-section active">
+      <div class="hero-badge">🍉 بلندترین شب سال کنار هم</div>
+      <h1 class="hero-title" id="introTitle">یلدات مبارک همکار عزیز! ✨</h1>
+      <p class="hero-desc" id="introDesc">
+        چشماتو ببند، یه نیت کن (کاری یا شخصی!) و انار یلدا رو بشکن تا هم فال حافظت رو ببینی و هم عیدیِ امشبت رو بگیری...
+      </p>
+
+      <div class="name-input-wrapper">
+        <input
+          type="text"
+          id="userNameInput"
+          class="name-input"
+          placeholder="اسمت رو بنویس تا فال به نام خودت صادر بشه (اختیاری)"
+          maxlength="30"
+        />
+      </div>
+
+      <div class="pomegranate-stage" id="pomegranateStage" onclick="crackPomegranate()">
+        <div class="pomegranate-ring"></div>
+        <div class="pomegranate-glow"></div>
+        <svg class="pomegranate-svg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="pomBodyGrad" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#FF5E6E"/>
+              <stop offset="40%" stop-color="#D61C2E"/>
+              <stop offset="80%" stop-color="#8A0B18"/>
+              <stop offset="100%" stop-color="#4F030B"/>
+            </radialGradient>
+            <linearGradient id="crownGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F7DC88"/>
+              <stop offset="50%" stop-color="#D49B35"/>
+              <stop offset="100%" stop-color="#8A111D"/>
+            </linearGradient>
+            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E5B84B"/>
+              <stop offset="100%" stop-color="#7A5614"/>
+            </linearGradient>
+            <filter id="glowGold" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+          </defs>
+
+          <path d="M92 46 C72 34 54 42 50 56 C66 56 80 54 92 46 Z" fill="url(#leafGrad)" opacity="0.85"/>
+          <path d="M128 46 C148 34 166 42 170 56 C154 56 140 54 128 46 Z" fill="url(#leafGrad)" opacity="0.85"/>
+          <path d="M90 48 L80 22 L98 36 L110 15 L122 36 L140 22 L130 48 Z" fill="url(#crownGoldGrad)" stroke="#F7DC88" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="110" cy="13" r="2.5" fill="#F7DC88"/>
+          <path d="M110 46 C58 46 30 82 30 126 C30 172 68 198 110 198 C152 198 190 172 190 126 C190 82 162 46 110 46 Z" fill="url(#pomBodyGrad)" stroke="rgba(247, 220, 136, 0.35)" stroke-width="1.2"/>
+          <path d="M78 54 C54 82 50 132 68 178" stroke="rgba(60, 2, 10, 0.35)" stroke-width="2" fill="none"/>
+          <path d="M142 54 C166 82 170 132 152 178" stroke="rgba(60, 2, 10, 0.35)" stroke-width="2" fill="none"/>
+          <path d="M60 84 C50 104 48 128 56 148" stroke="rgba(255, 255, 255, 0.4)" stroke-width="6.5" stroke-linecap="round"/>
+          <circle cx="69" cy="70" r="4.5" fill="rgba(255, 255, 255, 0.5)"/>
+          <path d="M66 122 C74 112 86 114 88 124 C90 134 78 140 72 132" stroke="rgba(247, 220, 136, 0.35)" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+          <path d="M154 122 C146 112 134 114 132 124 C130 134 142 140 148 132" stroke="rgba(247, 220, 136, 0.35)" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+          <path d="M110 50 L102 80 L118 106 L104 136 L114 164 L108 186" stroke="#F7DC88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" filter="url(#glowGold)"/>
+        </svg>
+      </div>
+
+      <button class="cta-btn" onclick="crackPomegranate()">
+        <span>نیت کردم، انار رو بشکن</span>
+        <span>🍎</span>
+      </button>
+    </main>
+
+    <section id="resultView" class="view-section">
+      <div class="fal-card" id="falCardCapture">
+        <div class="fal-card-inner-border">
+          <div class="fal-header">
+            <span class="fal-tag">دیوان حافظ • شب یلدای ۱۴۰۵</span>
+            <h2 class="fal-owner" id="falOwnerTitle">فال یلدایِ همکار عزیز</h2>
+          </div>
+
+          <div class="poem-box" id="poemContainer"></div>
+
+          <div class="divider-ornament">❖ 🍎 ❖</div>
+
+          <div class="interpretation-box">
+            <div class="interpretation-title">
+              <span>💡</span>
+              <span>تعبیر فال تو:</span>
+            </div>
+            <p class="interpretation-text" id="interpretationText"></p>
+          </div>
+
+          <div class="fal-card-footer">
+            <span>سپید سیستم شریف</span>
+            <span>یلداتون مبارک 🍉</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="download-btn" onclick="downloadFalImage()">
+        <span>📲</span>
+        <span>دانلود تصویر فال برای استوری و اشتراک‌گذاری</span>
+      </button>
+
+      <div class="reward-section-title">
+        <span>🎁</span>
+        <span id="rewardHeaderTitle">عیدیِ یلدایی تو از دل انار بیرون اومد!</span>
+      </div>
+
+      <div class="reward-card" id="rewardCard">
+        <div id="alreadyClaimedTag" class="already-claimed-badge" style="display: none;">
+          جایزه یلدایی تو قبلاً ثبت شده است ✨
+        </div>
+        <div class="reward-icon" id="rewardIcon">🎫</div>
+        <h3 class="reward-title" id="rewardTitle">مجوز ۱ ساعت تاخیر VIP</h3>
+        <p class="reward-desc" id="rewardDesc">
+          صبح فردا (یا هر روزی که با سرپرستت هماهنگ کنی) یک ساعت بیشتر بخواب و با خیال راحت بیا!
+        </p>
+
+        <div class="code-box">
+          <span class="code-value" id="rewardCode">YALDA-MORNING</span>
+          <button class="copy-btn" onclick="copyRewardCode()">کپی کد</button>
+        </div>
+
+        <p class="reward-note">
+          📸 برای دریافت عیدی، از این کارت اسکرین‌شات بگیر و به واحد اداری/مارکتینگ نشون بده.
+        </p>
+      </div>
+
+      <button class="coworker-btn" onclick="resetForCoworker()">
+        <span>🔄</span>
+        <span>حالا برای یکی از همکارات هم نیت کن!</span>
+      </button>
+    </section>
+
+    <footer>
+      ساخته‌شده با ❤️ برای خانواده بزرگ سپید سیستم شریف — یلدای ۱۴۰۵
+    </footer>
+  </div>
+
+  <div class="toast" id="toastMsg">کپی شد!</div>
+
+  <!-- فایل صوتی کنار HTML -->
+  <audio id="bgAudio" src="music.mp3" loop preload="auto"></audio>
+
+  <script>
+    const HAFEZ_FALS = [
+      {
+        verses: [
+          ["روز هجران و شب فرقت یار آخر شد", "زدم این فال و گذشت اختر و کار آخر شد"],
+          ["آن همه ناز و تنعم که خزان می‌فرمود", "عاقبت در قدم باد بهار آخر شد"],
+          ["صبح امید که بد معتکف پرده غیب", "گو برون آی که کار شب تار آخر شد"],
+          ["حافظا گر ندهد داد دلت آصف عهد", "کام دشوار به دست آوردن یار آخر شد"]
+        ],
+        meaning: "اگر این روزها سرت شلوغ بوده و فشار کار یا زندگی زیاد بوده، نفس راحت بکش! گره‌ها دارن باز می‌شن و نتیجه زحمت‌هات به‌زودی با بهترین خبرها بهت برمی‌گرده."
+      },
+      {
+        verses: [
+          ["مژده ای دل که مسیحا نفسی می‌آید", "که ز انفاس خوشش بوی کسی می‌آید"],
+          ["از غم هجر مکن ناله و فریاد که دوش", "زده‌ام فالی و فریادرسی می‌آید"],
+          ["ز آتش وادی ایمن نه منم خرم و بس", "موسی آنجا به امید قبسی می‌آید"],
+          ["کس ندانست که منزلگه معشوق کجاست", "این قدر هست که بانگ جرسی می‌آید"]
+        ],
+        meaning: "یه خبر خوب یا یه اتفاق مثبت تو راهه که حسابی حالت رو جا میاره. چه تو محیط کار و چه تو زندگی شخصی، منتظر یه شروع تازه و انرژی‌بخش باش."
+      },
+      {
+        verses: [
+          ["یوسف گمگشته بازآید به کنعان غم مخور", "کلبه احزان شود روزی گلستان غم مخور"],
+          ["ای دل غمدیده حالت به شود دل بد مکن", "وین سر شوریده بازآید به سامان غم مخور"],
+          ["گر بهار عمر باشد باز بر تخت چمن", "چتر گل در سر کشی ای مرغ خوشخوان غم مخور"],
+          ["حال ما در فرقت جانان و ابرام رقیب", "جمله می‌داند خدای حال گردان غم مخور"]
+        ],
+        meaning: "نگران دغدغه‌هایی که الان ذهنت رو درگیر کرده نباش؛ همه‌چیز طبق زمان‌بندی درست خودش به سامان می‌رسه. صبر و پشتکارت قطعاً جواب می‌ده."
+      },
+      {
+        verses: [
+          ["بیا تا گل برافشانیم و می در ساغر اندازیم", "فلک را سقف بشکافیم و طرحی نو دراندازیم"],
+          ["اگر غم لشکر انگیزد که خون عاشقان ریزد", "من و ساقی به هم سازیم و بنیادش براندازیم"],
+          ["یکی از عقل می‌لافد یکی طامات می‌بافد", "بیا کاین داوری‌ها را به پیش داور اندازیم"],
+          ["بهشت عدن اگر خواهی بیا با ما به میخانه", "که از پای خمت روزی به حوض کوثر اندازیم"]
+        ],
+        meaning: "امشب وقتشه خستگی‌ها رو کنار بذاری و با یه استراحت خوب، خودت رو شارژ کنی. قراره با یه فکر تازه و انرژی دوچندان سراغ هدف‌های جدیدت بری!"
+      },
+      {
+        verses: [
+          ["درخت دوستی بنشان که کام دل به بار آرد", "نهال دشمنی برکن که رنج بی‌شمار آرد"],
+          ["چو مهمان خراباتی به عزت باش با رندان", "که درد سر کشی جانا گرت مستی خمار آرد"],
+          ["شب صحبت غنیمت دان که بعد از روزگار ما", "بسی گردش کند گردون بسی لیل و نهار آرد"],
+          ["به دست آور دنیایی که از بهر تو می‌سازند", "که این دوران گیتی را بسی نقش و نگار آرد"]
+        ],
+        meaning: "رمز موفقیت و آرامش تو این روزها، رفاقت و همکاری صمیمی با اطرافیانته. کنار هم بودن و کمک به همدیگه، بهترین اتفاق‌ها رو برات رقم می‌زنه."
+      },
+      {
+        verses: [
+          ["سحر به بوی گلستان دمی شدم در باغ", "که تا چو بلبل بی‌دل کنم علاج دماغ"],
+          ["به جلوه گل سوری نگاه می‌کردم", "که بود در شب تیره به روشنی چو چراغ"],
+          ["چنان به حسن و جوانی خویشتن مغرور", "که داشت از دل بلبل هزار گونه فراغ"],
+          ["ز بخت خفته ملولم بود که بیداری", "به وقت فاتحه صبح یک دعا بفرست"]
+        ],
+        meaning: "بخت باهات یاره! قراره مسیرهای جدیدی برات باز بشه و برکت و موفقیت بیشتری وارد زندگی و کارت بشه. از فرصت‌هایی که سر راهت قرار می‌گیره با اعتمادبه‌نفس استفاده کن."
+      },
+      {
+        verses: [
+          ["ساقیا آمدن عید مبارک بادت", "وان مواعید که کردی مرواد از یادت"],
+          ["در شگفتم که در این مدت ایام فراق", "برگرفتی ز حریفان دل و دل می‌دادت"],
+          ["برسان بندگی دختر رز گو به درآی", "که دم و همت ما کرد ز بند آزادت"],
+          ["شادی مجلسیان در قدم و مقدم توست", "جای غم باد مر آن دل که نخواهد شادت"]
+        ],
+        meaning: "حضور تو باعث دلگرمی و انرژی مثبت اطرافیانته. استرس‌ها رو کنار بذار؛ روزهای پر از شادی و خبرهای شیرین در انتظارته."
+      },
+      {
+        verses: [
+          ["در ره منزل لیلی که خطرهاست در آن", "شرط اول قدم آن است که مجنون باشی"],
+          ["نقطه عشق نمودم به تو هان سهو مکن", "ور نه چون بنگری از دایره بیرون باشی"],
+          ["کاروان رفت و تو در خواب و بیابان در پیش", "کی روی ره ز که پرسی چه کنی چون باشی"],
+          ["تا نگردی آشنا زین پرده رمزی نشنوی", "گوش نامحرم نباشد جای پیغام سروش"]
+        ],
+        meaning: "وقتی با علاقه و دقت کاری رو انجام می‌دی، هیچ مانعی جلودارت نیست. همین جدیت و دلسوزی تو کار، به‌زودی یه نتیجه بزرگ و افتخارآمیز برات می‌سازه."
+      },
+      {
+        verses: [
+          ["دوش وقت سحر از غصه نجاتم دادند", "واندر آن ظلمت شب آب حیاتم دادند"],
+          ["بیخود از شعشعه پرتو ذاتم کردند", "باده از جام تجلی صفاتم دادند"],
+          ["چه مبارک سحری بود و چه فرخنده شبی", "آن شب قدر که این تازه براتم دادند"],
+          ["همت حافظ و انفاس سحرخیزان بود", "که ز بند غم ایام نجاتم دادند"]
+        ],
+        meaning: "یه گره‌گشایی غیرمنتظره یا یه کمک به‌موقع از جایی که فکرش رو نمی‌کنی به دستت می‌رسه و تمام نگرانی‌هات رو برطرف می‌کنه."
+      },
+      {
+        verses: [
+          ["هر آن که جانب اهل خدا نگه دارد", "خداش در همه حال از بلا نگه دارد"],
+          ["حدیث دوست نگویم مگر به حضرت دوست", "که آشنا سخن آشنا نگه دارد"],
+          ["دلا معاش چنان کن که گر بلغزد پای", "فرشته‌ات به دو دست دعا نگه دارد"],
+          ["سرود مجلست اکنون فلک به رقص آرد", "که شعر حافظ شیرین سخن ترانه توست"]
+        ],
+        meaning: "نیت پاک و صداقت تو کار و رفتارت، همیشه پشتوانه توئه. مطمئن باش تو مسیر درستی هستی و خیر و برکت همراهته."
+      },
+      {
+        verses: [
+          ["غلام نرگس مست تو تاجدارانند", "خراب باده لعل تو هوشیارانند"],
+          ["تو را صبا و مرا آب دیده شد غماز", "و گر نه عاشق و معشوق رازدارانند"],
+          ["ز زیر زلف دوتا چون گذر کنی بنگر", "که از یمین و یسارت چه سوگوارانند"],
+          ["نصیب ماست بهشت ای خداشناس برو", "که مستحق کرامت گناهکارانند"]
+        ],
+        meaning: "توانایی‌ها و مهارت‌های تو بیشتر از چیزیه که فکر می‌کنی به چشم میاد! تو روزهای آینده قراره بیشتر بدرخشی و قدر زحماتت دونسته بشه."
+      },
+      {
+        verses: [
+          ["خرم آن روز کز این منزل ویران بروم", "راحت جان طلبم و از پی جانان بروم"],
+          ["گر چه دانم که به جایی نبرد راه غریب", "من به بوی سر آن زلف پریشان بروم"],
+          ["دلم از وحشت زندان سکندر بگرفت", "رخت بربندم و تا ملک سلیمان بروم"],
+          ["چون صبا با تن بیمار و دل بی‌طاقت", "به هواداری آن سرو خرامان بروم"]
+        ],
+        meaning: "وقتشه یکم از روزمرگی فاصله بگیری! یه تغییر مثبت، یه سفر کوتاه یا حتی یه تفریح ساده می‌تونه حال‌وهوات رو کاملاً عوض کنه و بهت انگیزه بده."
+      },
+      {
+        verses: [
+          ["سال‌ها دل طلب جام جم از ما می‌کرد", "وان چه خود داشت ز بیگانه تمنا می‌کرد"],
+          ["گوهری کز صدف کون و مکان بیرون است", "طلب از گمشدگان لب دریا می‌کرد"],
+          ["مشکل خویش بر پیر مغان بردم دوش", "کو به تایید نظر حل معما می‌کرد"],
+          ["دیدمش خرم و خندان قدح باده به دست", "و اندر آن آینه صد گونه تماشا می‌کرد"]
+        ],
+        meaning: "کلید حل اون موضوعی که دنبالشی، دست خودته! به هوش و تجربه خودت اعتماد کن؛ راه‌حل از اونی که فکر می‌کنی بهت نزدیک‌تره."
+      },
+      {
+        verses: [
+          ["کلک مشکین تو روزی که ز ما یاد کند", "ببرد اجر دو صد بنده که آزاد کند"],
+          ["قاصد منزل سلمی که سلامت بادش", "چه شود گر به سلامی دل ما شاد کند"],
+          ["امتحان کن که بسی گنج مرادت بدهند", "گر خرابی چو مرا لطف تو آباد کند"],
+          ["یا رب اندر دل آن خسرو شیرین انداز", "که به رحمت گذری بر سر فرهاد کند"]
+        ],
+        meaning: "یک اتفاق شیرین و دلچسب در پیش داری که لبخند رضایت رو روی لبت میاره. قدر لحظه‌های خوب کنار خانواده و همکارها رو بدون."
+      },
+      {
+        verses: [
+          ["ای فروغ ماه حسن از روی رخشان شما", "آب روی خوبی از چاه زنخدان شما"],
+          ["عزم دیدار تو دارد جان بر لب آمده", "بازگردد یا برآید چیست فرمان شما"],
+          ["کس به دور نرگست طرفی نبست از عافیت", "به که نفروشند مستوری به مستان شما"],
+          ["بخت خواب آلود ما بیدار خواهد شد مگر", "زان که زد بر دیده آبی روی رخشان شما"]
+        ],
+        meaning: "اگر بین دو راهی یا یه تصمیم مهم موندی، تردید رو کنار بذار. مسیر پیش روت روشنه و با توکل و قدم برداشتن، همه‌چیز به بهترین شکل پیش می‌ره."
+      }
+    ];
+
+    const REWARDS_POOL = [
+      {
+        icon: "☕",
+        title: "یک فنجان قهوه یا دمنوش ویژه",
+        desc: "اسکرین‌شات این کارت رو نشون بده تا یه نوشیدنی گرم و خوشمزه به انتخاب خودت مهمان شرکت باشی.",
+        code: "YALDA-CAFE",
+        weight: 18
+      },
+      {
+        icon: "🍰",
+        title: "یک برش کیک یا شیرینی یلدایی",
+        desc: "شیرینی شب یلدات با ما! این کارت رو به واحد اداری/مارکتینگ نشون بده و سهمت رو تحویل بگیر.",
+        code: "YALDA-SWEET",
+        weight: 15
+      },
+      {
+        icon: "🌟",
+        title: "برنده «انرژی مثبت سال» + خوراکی یلدایی",
+        desc: "حافظ می‌گه بزرگ‌ترین شانس امشب، حضور ارزشمند تو تو تیم ماست! این کارت رو نشون بده و یه شکلات یا پک آجیل اضافه بگیر.",
+        code: "YALDA-SMILE",
+        weight: 12
+      },
+      {
+        icon: "🎫",
+        title: "مجوز ۱ ساعت تاخیر VIP",
+        desc: "صبح فردا (یا هر روزی که با سرپرستت هماهنگ کنی) یک ساعت بیشتر بخواب، با خیال راحت صبحانه بخور و بیا!",
+        code: "YALDA-MORNING",
+        weight: 10
+      },
+      {
+        icon: "🌇",
+        title: "مجوز ۱ ساعت تعجیل در خروج",
+        desc: "امروز یا یکی از روزهای این هفته رو یک ساعت زودتر تموم کن و با انرژی برو سراغ کارهای شخصی و استراحتت.",
+        code: "YALDA-EARLY",
+        weight: 10
+      },
+      {
+        icon: "⏳",
+        title: "زنگ تفریح طولانی‌تر (۳۰ دقیقه استراحت)",
+        desc: "امروز ۳۰ دقیقه زمان استراحت و ناهار بیشتر مهمان شرکت هستی؛ با آرامش چایت رو بخور و خستگی در کن.",
+        code: "YALDA-BREAK",
+        weight: 10
+      },
+      {
+        icon: "📚",
+        title: "بن خرید کتاب یا کتاب صوتی",
+        desc: "برای شب‌های بلند زمستون، یه کتاب خوب مهمان شرکت باش. کد اختصاصی از واحد اداری/مارکتینگ دریافت می‌شه.",
+        code: "YALDA-BOOK",
+        weight: 10
+      },
+      {
+        icon: "🎬",
+        title: "اشتراک یک‌ماهه پلتفرم فیلم و سریال",
+        desc: "آخر هفته رو با یه فیلم خوب و پاپ‌کورن بساز! این کارت رو برای دریافت کد اشتراک نشون بده.",
+        code: "YALDA-MOVIE",
+        weight: 10
+      },
+      {
+        icon: "🥗",
+        title: "جایزه طلایی: ناهار امروز با ماست!",
+        desc: "تبریک! ناهار یا سفارش غذای امروزت مهمان شرکته؛ نوش جانت!",
+        code: "YALDA-LUNCH",
+        weight: 3
+      },
+      {
+        icon: "🎁",
+        title: "جایزه طلایی: بن خرید هدیه یلدایی",
+        desc: "برنده خوش‌شانس یلدا! یه بن خرید نقدی/فروشگاهی از طرف شرکت برنده شدی.",
+        code: "YALDA-GIFT",
+        weight: 2
+      }
+    ];
+
+    const STORAGE_KEY = "sepid_yalda_1405_reward";
+    let isCoworkerMode = false;
+    let isCracking = false;
+
+    function initParticles() {
+      const container = document.getElementById("particlesContainer");
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        const size = Math.random() * 6 + 3;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.animationDuration = `${Math.random() * 10 + 8}s`;
+        p.style.animationDelay = `${Math.random() * 5}s`;
+        container.appendChild(p);
+      }
+    }
+
+    function pickWeightedReward() {
+      const totalWeight = REWARDS_POOL.reduce((sum, item) => sum + item.weight, 0);
+      let random = Math.random() * totalWeight;
+      for (const reward of REWARDS_POOL) {
+        if (random < reward.weight) {
+          return reward;
+        }
+        random -= reward.weight;
+      }
+      return REWARDS_POOL[0];
+    }
+
+    function getOrAssignReward() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          return { reward: JSON.parse(saved), alreadyClaimed: true };
+        } catch (e) {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      }
+      const selected = pickWeightedReward();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(selected));
+      return { reward: selected, alreadyClaimed: false };
+    }
+
+    function spawnPomegranateSeeds(stageEl) {
+      const totalSeeds = 36;
+      for (let i = 0; i < totalSeeds; i++) {
+        const seed = document.createElement("div");
+        seed.className = "seed-burst";
+        const w = 8 + Math.random() * 5;
+        const h = w * 1.25;
+        seed.style.width = `${w}px`;
+        seed.style.height = `${h}px`;
+        seed.style.left = "50%";
+        seed.style.top = "50%";
+        stageEl.appendChild(seed);
+
+        const angle = (Math.PI * 2 * i) / totalSeeds + (Math.random() * 0.4 - 0.2);
+        const distance = 75 + Math.random() * 115;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        const rot = Math.random() * 360;
+
+        seed.animate([
+          { transform: "translate(-50%, -50%) scale(0.3) rotate(0deg)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${tx * 0.7}px), calc(-50% + ${ty * 0.7}px)) scale(1.15) rotate(${rot * 0.6}deg)`, opacity: 1, offset: 0.6 },
+          { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty + 25}px)) scale(0.9) rotate(${rot}deg)`, opacity: 0 }
+        ], {
+          duration: 750 + Math.random() * 250,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          fill: "forwards"
+        });
+
+        setTimeout(() => seed.remove(), 1050);
+      }
+    }
+
+    function crackPomegranate() {
+      if (isCracking) return;
+      isCracking = true;
+
+      playMusic();
+
+      const stage = document.getElementById("pomegranateStage");
+      stage.classList.add("cracking");
+      spawnPomegranateSeeds(stage);
+
+      if (navigator.vibrate) {
+        navigator.vibrate([45, 30, 80]);
+      }
+
+      setTimeout(() => {
+        renderResult();
+        document.getElementById("introView").classList.remove("active");
+        document.getElementById("resultView").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        stage.classList.remove("cracking");
+        isCracking = false;
+      }, 780);
+    }
+
+    function renderResult() {
+      const nameInput = document.getElementById("userNameInput").value.trim();
+      const ownerTitle = document.getElementById("falOwnerTitle");
+      ownerTitle.textContent = nameInput ? `فال یلدایِ ${nameInput}` : "فال یلدایِ همکار عزیز";
+
+      const randomFal = HAFEZ_FALS[Math.floor(Math.random() * HAFEZ_FALS.length)];
+      const poemContainer = document.getElementById("poemContainer");
+      poemContainer.innerHTML = "";
+
+      randomFal.verses.forEach(verse => {
+        const div = document.createElement("div");
+        div.className = "poem-verse";
+        div.innerHTML = `<div>${verse[0]}</div><div>${verse[1]}</div>`;
+        poemContainer.appendChild(div);
+      });
+
+      document.getElementById("interpretationText").textContent = randomFal.meaning;
+
+      const { reward, alreadyClaimed } = getOrAssignReward();
+      document.getElementById("rewardIcon").textContent = reward.icon;
+      document.getElementById("rewardTitle").textContent = reward.title;
+      document.getElementById("rewardDesc").textContent = reward.desc;
+      document.getElementById("rewardCode").textContent = reward.code;
+
+      const claimedBadge = document.getElementById("alreadyClaimedTag");
+      const rewardHeader = document.getElementById("rewardHeaderTitle");
+
+      if (isCoworkerMode) {
+        claimedBadge.style.display = "inline-block";
+        claimedBadge.textContent = "جایزه یلدایی تو قبلاً ثبت شده، اما این فال تقدیم به همکارت! 💛";
+        rewardHeader.textContent = "عیدیِ ثبت‌شده تو:";
+      } else if (alreadyClaimed) {
+        claimedBadge.style.display = "inline-block";
+        claimedBadge.textContent = "جایزه یلدایی تو قبلاً ثبت شده است ✨";
+        rewardHeader.textContent = "عیدیِ یلدایی تو:";
+      } else {
+        claimedBadge.style.display = "none";
+        rewardHeader.textContent = "عیدیِ یلدایی تو از دل انار بیرون اومد!";
+      }
+    }
+
+    function resetForCoworker() {
+      isCoworkerMode = true;
+      document.getElementById("userNameInput").value = "";
+      document.getElementById("introTitle").textContent = "نیت برای همکار عزیز! 🤝";
+      document.getElementById("introDesc").textContent = "اسم همکارت رو بنویس و انار رو بشکن تا ببینی حافظ برای اون چه پیامی داره:";
+      document.getElementById("resultView").classList.remove("active");
+      document.getElementById("introView").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyRewardCode() {
+      const code = document.getElementById("rewardCode").textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        showToast(`کد ${code} کپی شد!`);
+      });
+    }
+
+    function downloadFalImage() {
+      const card = document.getElementById("falCardCapture");
+      showToast("در حال آماده‌سازی تصویر فال...");
+
+      html2canvas(card, {
+        scale: 2.5,
+        backgroundColor: "#160408",
+        useCORS: true
+      }).then(canvas => {
+        const link = document.createElement("a");
+        link.download = "Fale-Yalda-1405.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("تصویر فال ذخیره شد! 🎉");
+      }).catch(() => {
+        showToast("لطفاً از صفحه اسکرین‌شات بگیرید 📸");
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function playMusic() {
+      const audioEl = document.getElementById("bgAudio");
+      const btn = document.getElementById("musicToggle");
+      const label = document.getElementById("musicLabel");
+
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          btn.classList.add("playing");
+          label.textContent = "در حال پخش";
+        }).catch(() => {
+          showToast("فایل music.mp3 کنار فایل HTML پیدا نشد!");
+        });
+      }
+    }
+
+    function toggleMusic() {
+      const audioEl = document.getElementById("bgAudio");
+      const btn = document.getElementById("musicToggle");
+      const label = document.getElementById("musicLabel");
+
+      if (audioEl.paused) {
+        playMusic();
+      } else {
+        audioEl.pause();
+        btn.classList.remove("playing");
+        label.textContent = "نوای یلدا";
+      }
+    }
+
+    initParticles();
+  </script>
+</body>
+</html>
